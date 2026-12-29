@@ -7,6 +7,7 @@ import { HospitalStoreProvider } from './hooks/useHospitalStore';
 import { DashboardSkeleton } from './components/ui/Skeleton';
 import { OfflineIndicator } from './components/pwa/OfflineIndicator';
 
+const LandingPage = lazy(() => import('./pages/LandingPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const DashboardLayout = lazy(() => import('./components/layout/DashboardLayout'));
 const OverviewPage = lazy(() => import('./pages/dashboard/OverviewPage'));
@@ -40,16 +41,11 @@ function FullscreenLoader() {
 
 function AppRoutes() {
   const location = useLocation();
-  const { isAuthenticated } = useAuth();
-
   return (
     <AnimatePresence mode="wait">
       <Suspense fallback={<FullscreenLoader />}>
-        <Routes location={location} key={location.pathname.split('/')[1] || 'root'}>
-          <Route
-            path="/"
-            element={<Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />}
-          />
+        <Routes location={location} key={location.pathname.split('/')[1] || 'landing'}>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/dashboard"
@@ -70,10 +66,7 @@ function AppRoutes() {
             <Route path="reports" element={<ReportsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
-          <Route
-            path="*"
-            element={<Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />}
-          />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </AnimatePresence>

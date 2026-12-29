@@ -23,6 +23,7 @@
     background-color: #F4F8FF;
     color: #05080F;
     color-scheme: light;
+    scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -125,13 +126,26 @@
   animation: heart-pulse 1.5s ease-in-out infinite;
 }
 
+@keyframes scan-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.animate-scan-shimmer {
+  animation: scan-shimmer 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-shake,
   .animate-ecg-dash,
   .animate-orbit-slow,
   .animate-orbit-reverse,
   .animate-float-drift,
-  .animate-heart-pulse {
+  .animate-heart-pulse,
+  .animate-scan-shimmer {
     animation: none !important;
   }
 }

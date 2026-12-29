@@ -1,7 +1,8 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
+  ArrowLeft,
   ArrowRight,
   Eye,
   EyeOff,
@@ -183,16 +184,52 @@ export default function LoginPage() {
         </Suspense>
       </div>
 
+      {/* Subtle Ambient Sweeping ECG Framing Lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-[14%] z-[2] opacity-35"
+      >
+        <svg viewBox="0 0 1440 80" className="h-16 w-full overflow-visible">
+          <path
+            d="M0 44 L180 44 L200 44 L214 28 L228 44 L260 44 L274 56 L292 8 L312 74 L330 34 L350 44 L660 44 L680 44 L694 28 L708 44 L740 44 L754 56 L772 8 L792 74 L810 34 L830 44 L1120 44 L1140 44 L1154 28 L1168 44 L1200 44 L1214 56 L1232 8 L1252 74 L1270 34 L1290 44 L1440 44"
+            fill="none"
+            stroke="#0070F3"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={reducedMotion ? undefined : 'animate-ecg-dash'}
+          />
+        </svg>
+      </div>
+
       {/* Foreground Layer (pointer-events-none lets backdrop & camera dock stay interactive) */}
       <div className="pointer-events-none relative z-10 flex min-h-screen flex-col justify-between px-4 py-5 sm:px-8 lg:px-12 lg:py-8">
         {/* Top Bar */}
-        <header className="flex items-center justify-between gap-3">
-          <div className="pointer-events-auto rounded-xl border border-white/90 bg-white/75 px-3.5 py-2 shadow-sm shadow-[#0070F3]/10 backdrop-blur-sm">
-            <Logo />
+        <motion.header
+          initial={reducedMotion ? false : { opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center justify-between gap-3"
+        >
+          <div className="pointer-events-auto flex items-center gap-2.5">
+            <Link
+              to="/"
+              className="rounded-xl border border-white/90 bg-white/80 px-3.5 py-2 shadow-sm shadow-[#0070F3]/10 backdrop-blur-sm transition-colors hover:bg-white"
+              aria-label="Back to MediCore 3D landing page"
+            >
+              <Logo />
+            </Link>
+            <Link
+              to="/"
+              className="hidden items-center gap-1.5 rounded-xl border border-white/90 bg-white/80 px-3 py-2.5 text-xs font-bold text-[#05080F] shadow-sm shadow-[#0070F3]/10 backdrop-blur-sm transition-colors hover:bg-white hover:text-[#0070F3] sm:inline-flex"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Overview</span>
+            </Link>
           </div>
 
           <div className="pointer-events-auto flex items-center gap-3">
-            <div className="hidden rounded-xl border border-white/90 bg-white/75 px-3.5 py-2 text-right shadow-sm shadow-[#0070F3]/10 backdrop-blur-sm md:block">
+            <div className="hidden rounded-xl border border-white/90 bg-white/80 px-3.5 py-2 text-right shadow-sm shadow-[#0070F3]/10 backdrop-blur-sm md:block">
               <p className="font-display text-xs font-bold text-[#000000]">
                 Biomechatronic Cardiac &amp; Surgical Telemetry
               </p>
@@ -202,19 +239,42 @@ export default function LoginPage() {
             </div>
             <PWAInstallButton />
           </div>
-        </header>
+        </motion.header>
 
         {/* Centered Translucent Login Card Over 3D Robotics Scene */}
         <main className="my-4 flex flex-1 items-center justify-center sm:my-6">
-          <div className="pointer-events-auto w-full max-w-[430px] rounded-2xl border border-white/95 bg-white/52 p-5 shadow-2xl shadow-[#0070F3]/15 ring-1 ring-[#05080F]/10 backdrop-blur-[4px] sm:p-7">
-            <div className="mb-5">
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#000000] sm:text-[26px] text-balance">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 20, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.45, delay: reducedMotion ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-auto relative w-full max-w-[434px] overflow-hidden rounded-2xl border border-white/95 bg-white/62 p-5 shadow-[0_24px_70px_rgba(0,112,243,0.18)] ring-1 ring-[#0070F3]/15 backdrop-blur-[5px] sm:p-7"
+          >
+            {/* Top Telemetry Scan Shimmer Bar */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] overflow-hidden bg-[#DCE8F7]/60"
+            >
+              <div
+                className={`h-full w-1/2 bg-gradient-to-r from-transparent via-[#0070F3] to-transparent ${
+                  reducedMotion ? '' : 'animate-scan-shimmer'
+                }`}
+              />
+            </div>
+
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: reducedMotion ? 0 : 0.16, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-5"
+            >
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#000000] text-balance sm:text-[26px]">
                 Surgical Robotics &amp; Hospital Sign In
               </h1>
               <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#1E293B]">
-                Access automated ward telemetry, surgical rosters, patient registries, and clinical billing controls.
+                Access automated ward telemetry, surgical rosters, patient registries, and clinical
+                billing controls.
               </p>
-            </div>
+            </motion.div>
 
             <form
               onSubmit={handleSubmit}
@@ -326,8 +386,9 @@ export default function LoginPage() {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                whileTap={reducedMotion ? undefined : { scale: 0.99 }}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0070F3] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#0070F3]/25 transition-colors hover:bg-[#005DD1] disabled:cursor-not-allowed disabled:opacity-75"
+                whileHover={reducedMotion ? undefined : { y: -1 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.985 }}
+                className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0070F3] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#0070F3]/25 transition-colors hover:bg-[#005DD1] disabled:cursor-not-allowed disabled:opacity-75"
               >
                 {isSubmitting ? (
                   <>
@@ -337,14 +398,19 @@ export default function LoginPage() {
                 ) : (
                   <>
                     <span>Sign In to Dashboard</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </>
                 )}
               </motion.button>
             </form>
 
             {/* Demo Access Hint */}
-            <div className="mt-4 rounded-xl border border-[#93C5FD] bg-white/70 p-3.5">
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: reducedMotion ? 0 : 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-4 rounded-xl border border-[#93C5FD] bg-white/78 p-3.5"
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#000000]">
                   <KeyRound className="h-3.5 w-3.5 text-[#0070F3]" />
@@ -354,17 +420,19 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={fillDemoCredentials}
-                    className="rounded-lg border border-[#60A5FA] bg-white px-2.5 py-1 text-xs font-bold text-[#0070F3] transition-colors hover:bg-[#EFF6FF] whitespace-nowrap"
+                    className="whitespace-nowrap rounded-lg border border-[#60A5FA] bg-white px-2.5 py-1 text-xs font-bold text-[#0070F3] transition-colors hover:bg-[#EFF6FF]"
                   >
                     Auto-fill
                   </button>
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={reducedMotion ? undefined : { y: -1 }}
+                    whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                     onClick={handleOneClickDemoLogin}
-                    className="rounded-lg bg-[#0070F3] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#005DD1] whitespace-nowrap"
+                    className="whitespace-nowrap rounded-lg bg-[#0070F3] px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-[#005DD1]"
                   >
                     Demo Sign In
-                  </button>
+                  </motion.button>
                 </div>
               </div>
               <div className="mt-2 grid grid-cols-1 gap-1 text-xs font-medium text-[#1E293B] sm:grid-cols-2">
@@ -377,17 +445,22 @@ export default function LoginPage() {
                   <span className="font-mono font-bold text-[#000000]">Demo@1234</span>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </main>
 
         {/* Bottom-Left Footer */}
-        <footer className="flex items-center justify-between">
-          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-xl border border-white/90 bg-white/75 px-3.5 py-2 text-xs font-semibold text-[#1E293B] shadow-sm shadow-[#0070F3]/10 backdrop-blur-sm">
+        <motion.footer
+          initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.36, delay: reducedMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center justify-between"
+        >
+          <div className="pointer-events-auto inline-flex items-center gap-2 rounded-xl border border-white/90 bg-white/80 px-3.5 py-2 text-xs font-semibold text-[#1E293B] shadow-sm shadow-[#0070F3]/10 backdrop-blur-sm">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#0D9F6E]" />
             <span>MediCore Apex Hospital · Precision Robotics Operations Console</span>
           </div>
-        </footer>
+        </motion.footer>
       </div>
 
       {/* Forgot Password Modal */}
