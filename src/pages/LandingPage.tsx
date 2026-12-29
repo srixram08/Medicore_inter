@@ -17,7 +17,6 @@ import { INITIAL_DEPARTMENTS, PAYMENT_METHODS_BREAKDOWN } from '../data/mockHosp
 import { formatINR } from '../lib/formatters';
 import { PWAInstallButton } from '../components/pwa/PWAInstallButton';
 import { DashboardHospitalBackdrop } from '../components/layout/DashboardHospitalBackdrop';
-import { CountUp } from '../components/ui/CountUp';
 
 import heroSurgicalSuite from '../assets/images/hero_surgical_suite_1798542019970.jpg';
 import capabilityIcuWing from '../assets/images/capability_icu_wing_1798542021441.jpg';
@@ -25,29 +24,6 @@ import capabilityPharmacyLab from '../assets/images/capability_pharmacy_lab_1798
 import capabilityAdminCenter from '../assets/images/capability_admin_center_1798542021439.jpg';
 
 type PreviewTab = 'wards' | 'revenue' | 'access';
-
-const HERO_METRICS = [
-  {
-    value: 220,
-    formatter: (v: number) => Math.round(v).toLocaleString('en-IN'),
-    label: 'Inpatient beds across 8 wards',
-  },
-  {
-    value: 1248,
-    formatter: (v: number) => Math.round(v).toLocaleString('en-IN'),
-    label: 'Active patient registry records',
-  },
-  {
-    value: 42,
-    formatter: (v: number) => Math.round(v).toLocaleString('en-IN'),
-    label: 'Specialist doctors & surgical staff',
-  },
-  {
-    value: 2.45,
-    formatter: (v: number) => `₹${v.toFixed(2)}L`,
-    label: 'Daily revenue tracked in INR',
-  },
-];
 
 const FLOW_STEPS = [
   {
@@ -293,29 +269,6 @@ export default function LandingPage() {
                   </figcaption>
                 </figure>
               </motion.div>
-            </div>
-
-            {/* Full-Width 4-Column Proof Strip */}
-            <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[#DCE8F7] pt-8 lg:grid-cols-4">
-              {HERO_METRICS.map((item, idx) => (
-                <motion.div
-                  key={item.label}
-                  initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.34,
-                    delay: reducedMotion ? 0 : 0.2 + idx * 0.05,
-                    ease: EASE_OUT,
-                  }}
-                >
-                  <p className="font-mono text-2xl font-extrabold tracking-tight text-[#000000] tabular-nums sm:text-3xl">
-                    <CountUp value={item.value} formatter={item.formatter} />
-                  </p>
-                  <p className="mt-1 text-xs font-medium leading-snug text-[#334155] sm:text-sm">
-                    {item.label}
-                  </p>
-                </motion.div>
-              ))}
             </div>
           </div>
         </section>
